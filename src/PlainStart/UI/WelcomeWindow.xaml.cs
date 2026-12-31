@@ -18,12 +18,19 @@ public partial class WelcomeWindow : Window
         NotNow.Click += (_, _) => Finish(new(false, false, false));
     }
 
-    /// <summary>The answer, or null when the window was closed without one (PlainStart asks again next time).</summary>
-    public WelcomeChoice? Choice { get; private set; }
+    /// <summary>
+    /// The answer, raised while this window is still open and in front. Not raised when the window is
+    /// closed without one (PlainStart asks again next time).
+    /// </summary>
+    /// <remarks>
+    /// Opening the menu must not wait for <see cref="Window.Closed"/>: by then Windows has put another
+    /// app in front, and the menu hides itself when that app gets the focus.
+    /// </remarks>
+    public event Action<WelcomeChoice>? Answered;
 
     void Finish(WelcomeChoice choice)
     {
-        Choice = choice;
-        Close();
+        try { Answered?.Invoke(choice); }
+        finally { Close(); }
     }
 }

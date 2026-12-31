@@ -172,10 +172,8 @@ public partial class App : Application
         var services = _services;
         var menu = _menu;
         var welcome = new WelcomeWindow();
-        welcome.Closed += async (_, _) =>
+        welcome.Answered += async choice =>
         {
-            if (welcome.Choice is not { } choice)
-                return;
             services.Settings.OpenWithWinKey = choice.WinKey;
             services.Settings.OpenWithStartButton = choice.StartButton;
             services.Settings.WelcomeAnswered = true;
