@@ -19,6 +19,9 @@ public partial class HelpWindow : Window
 
     sealed record Topic(string Glyph, string Title, params Block[] Blocks);
 
+    /// <summary>Left out of the Store version, which can't add to File Explorer's menu.</summary>
+    const string ExplorerTopic = "Pin from File Explorer";
+
     static readonly Topic[] Topics =
     [
         new(Glyphs.Home, "The menu at a glance",
@@ -54,7 +57,7 @@ public partial class HelpWindow : Window
             new Block("area-menu",
                 "Right-click empty space between the groups. ① **Lock menu** stops accidental dragging, renaming and unpinning until you choose **Unlock menu**.",
                 "② **Refresh icons** loads every icon again; ③ **Configure PlainStart** opens the settings.")),
-        new(Glyphs.FileExplorer, "Pin from File Explorer",
+        new(Glyphs.FileExplorer, ExplorerTopic,
             new Block("explorer",
                 "Right-click a folder, drive or file and choose ① **Show more options** (or Shift+right-click), then ② **Pin to PlainStart**. It lands in the **Pinned** group.")),
         new(Glyphs.Personalize, "Make it yours",
@@ -69,7 +72,7 @@ public partial class HelpWindow : Window
     public HelpWindow()
     {
         InitializeComponent();
-        foreach (var topic in Topics)
+        foreach (var topic in Topics.Where(t => t.Title != ExplorerTopic || !Shell.StorePackage.IsActive))
             Sections.Children.Add(Section(topic));
     }
 

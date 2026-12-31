@@ -22,7 +22,17 @@ public partial class SettingsWindow : Window
         InitializeComponent();
 
         var settings = services.Settings;
-        StartWithWindows.IsChecked = Autostart.IsEnabled();
+        if (StorePackage.IsActive)
+        {
+            // Windows owns this switch for a Store app; "Pin to PlainStart" needs the real registry.
+            PinInExplorer.Visibility = Visibility.Collapsed;
+            StartWithWindows.IsEnabled = false;
+            Loaded += (_, _) => UpdateStoreStartup(StorePackage.StartupState);
+        }
+        else
+        {
+            StartWithWindows.IsChecked = Autostart.IsEnabled();
+        }
         WinKey.IsChecked = settings.OpenWithWinKey;
         StartButton.IsChecked = settings.OpenWithStartButton;
         PinInExplorer.IsChecked = settings.ShowPinInExplorer;
@@ -36,7 +46,12 @@ public partial class SettingsWindow : Window
 
         StartWithWindows.Click += (_, _) =>
         {
-            if (StartWithWindows.IsChecked == true && Environment.ProcessPath is { } exe)
+            if (StorePackage.IsActive)
+            {
+                var on = StartWithWindows.IsChecked == true;
+                UpdateStoreStartup(() => StorePackage.SetStartAtSignIn(on));
+            }
+            else if (StartWithWindows.IsChecked == true && Environment.ProcessPath is { } exe)
                 Autostart.Enable(exe);
             else
                 Autostart.Disable();
@@ -67,6 +82,24 @@ public partial class SettingsWindow : Window
         ChooseBackground.Click += (_, _) => ChooseBackgroundImage();
         RemoveBackground.Click += (_, _) => SetBackground(null);
         Exit.Click += (_, _) => App.Quit();
+    }
+
+    /// <summary>Shows Windows' startup switch, and where to change it when only Windows may.</summary>
+    async void UpdateStoreStartup(Func<Task<Windows.ApplicationModel.StartupTaskState>> action)
+    {
+        StartWithWindows.IsEnabled = false;
+        try
+        {
+            var state = await action();
+            StartWithWindows.IsChecked = StorePackage.IsOn(state);
+            StartWithWindows.IsEnabled = !StorePackage.IsLocked(state);
+            StartWithWindows.Content = "Start PlainStart when I sign in"
+                + (StorePackage.IsLocked(state) ? " (change it in Windows Settings → Apps → Startup)" : "");
+        }
+        catch (Exception ex)
+        {
+            Log.Write(ex, "Start at sign-in");
+        }
     }
 
     void ChooseBackgroundImage()

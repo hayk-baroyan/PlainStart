@@ -122,10 +122,11 @@ menu; ③ right-click it for **Open menu**, **Settings**, **Restart hooks** and 
 
 ## Privacy and how it works
 
-- **Offline:** PlainStart never connects to the network. A pinned website is an Internet Shortcut
+- **Offline:** PlainStart has no online service and sends nothing. A pinned website is an Internet Shortcut
   file that opens in your browser.
 - **Your data stays in** `%LOCALAPPDATA%\PlainStart`: settings, layout, usage counts for
-  Suggested, a log under 1 MB, your background picture and pinned websites.
+  Suggested, a log of about 1 MB at most, your background picture and pinned websites. The
+  [privacy policy](privacy.md) lists everything.
 - **No admin rights, nothing injected:** the Win key and Start-button clicks are caught with
   Windows' standard low-level keyboard and mouse hooks, which run inside PlainStart's own process.
   The Start button is found with UI Automation (read-only). Apps come from `shell:AppsFolder` and

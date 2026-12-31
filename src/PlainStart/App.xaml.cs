@@ -24,6 +24,9 @@ public partial class App : Application
     protected override void OnStartup(StartupEventArgs e)
     {
         base.OnStartup(e);
+        var store = Shell.StorePackage.IsActive;
+        if (store)
+            AppPaths.UseDataDir(Shell.StorePackage.DataDir);
         Log.Initialize(AppPaths.LogFile);
         DispatcherUnhandledException += OnDispatcherUnhandledException;
         AppDomain.CurrentDomain.UnhandledException += (_, args) => Log.Write(args.ExceptionObject as Exception ?? new Exception("Unknown"), "Unhandled");
@@ -36,6 +39,14 @@ public partial class App : Application
         }
 
         // Built-in setup: PlainStart-Setup.exe (or --install) installs itself; --uninstall removes it.
+        // Not in the Store package: Windows installs and removes that, and these would act on a
+        // PlainStart installed from GitHub.
+        if (store && e.Args.Any(a => a.ToLowerInvariant() is "--install" or "--uninstall"))
+        {
+            Log.Write("Ignored: the Store version is installed and removed by Windows");
+            Shutdown(1);
+            return;
+        }
         var quiet = e.Args.Any(a => string.Equals(a, "--quiet", StringComparison.OrdinalIgnoreCase));
         if (e.Args.Any(a => string.Equals(a, "--uninstall", StringComparison.OrdinalIgnoreCase)))
         {
@@ -79,8 +90,25 @@ public partial class App : Application
             return;
         }
 
+        var background = command == "--background" || (store && Shell.StorePackage.StartedAtSignIn());
         if (pinPath is null && !SingleInstance.TryAcquire())
         {
+            // Two PlainStarts would both answer the Win key, so only one runs. Say so when the other
+            // one is a different installation; toggling its menu would look like this one works.
+            if (store && SingleInstance.RunningExe() is { } other && !string.Equals(other, Environment.ProcessPath, StringComparison.OrdinalIgnoreCase))
+            {
+                Log.Write($"Another PlainStart is running: {other}");
+                if (!background)
+                    MessageBox.Show($"Another PlainStart is already running:\n\n{other}\n\nExit it (right-click its tray icon) or uninstall it, then open PlainStart again.",
+                        "PlainStart", MessageBoxButton.OK, MessageBoxImage.Information);
+                Shutdown();
+                return;
+            }
+            if (store && background)
+            {
+                Shutdown(); // already running; signing in must not open the menu
+                return;
+            }
             AllowSetForegroundWindow(-1); // ASFW_ANY: let the running instance take focus
             SingleInstance.Signal("toggle");
             Shutdown();
@@ -130,8 +158,33 @@ public partial class App : Application
             var first = pinPath;
             Dispatcher.BeginInvoke(() => PinAndNotify(first), DispatcherPriority.ApplicationIdle);
         }
-        else if (command != "--background")
+        else if (store && !_services.Settings.WelcomeAnswered)
+            Dispatcher.BeginInvoke(ShowWelcome, DispatcherPriority.ApplicationIdle);
+        else if (!background)
             Dispatcher.BeginInvoke(() => _menu.ShowMenu(new ToggleRequest(ToggleSource.Command, null)), DispatcherPriority.ApplicationIdle);
+    }
+
+    /// <summary>The Store version asks before it takes the Win key or the Start button.</summary>
+    void ShowWelcome()
+    {
+        if (_services is null || _menu is null)
+            return;
+        var services = _services;
+        var menu = _menu;
+        var welcome = new WelcomeWindow();
+        welcome.Answered += async choice =>
+        {
+            services.Settings.OpenWithWinKey = choice.WinKey;
+            services.Settings.OpenWithStartButton = choice.StartButton;
+            services.Settings.WelcomeAnswered = true;
+            services.SaveSettings();
+            services.ApplyInputSettings();
+            menu.ShowMenu(new ToggleRequest(ToggleSource.Command, null));
+            try { await Shell.StorePackage.SetStartAtSignIn(choice.StartAtSignIn); }
+            catch (Exception ex) { Log.Write(ex, "Start at sign-in"); }
+        };
+        welcome.Show();
+        welcome.Activate();
     }
 
     void PinAndNotify(string path)

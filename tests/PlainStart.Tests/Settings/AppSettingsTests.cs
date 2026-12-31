@@ -5,6 +5,24 @@ namespace PlainStart.Tests.Settings;
 public class AppSettingsTests
 {
     [Fact]
+    public void Store_version_leaves_the_win_key_and_start_button_alone_until_answered()
+    {
+        var s = AppSettings.CreateDefault();
+        s.HoldUntilWelcomeAnswered();
+        Assert.False(s.OpenWithWinKey);
+        Assert.False(s.OpenWithStartButton);
+    }
+
+    [Fact]
+    public void Store_version_keeps_the_answer()
+    {
+        var s = new AppSettings { WelcomeAnswered = true, OpenWithWinKey = true, OpenWithStartButton = false };
+        s.HoldUntilWelcomeAnswered();
+        Assert.True(s.OpenWithWinKey);
+        Assert.False(s.OpenWithStartButton);
+    }
+
+    [Fact]
     public void Defaults()
     {
         var s = AppSettings.CreateDefault();

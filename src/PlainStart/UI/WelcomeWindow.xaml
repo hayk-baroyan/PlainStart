@@ -1,0 +1,29 @@
+<Window x:Class="PlainStart.UI.WelcomeWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Welcome to PlainStart"
+        Width="500" SizeToContent="Height"
+        ResizeMode="NoResize"
+        WindowStartupLocation="CenterScreen"
+        FontFamily="{StaticResource TextFont}">
+    <StackPanel Margin="24,20,24,24">
+        <TextBlock Text="Use PlainStart as your Start menu?" FontSize="20" FontWeight="SemiBold"
+                   TextWrapping="Wrap" Margin="0,0,0,8" />
+        <TextBlock Text="PlainStart changes nothing until you choose. Pick what it may do:"
+                   TextWrapping="Wrap" Opacity="0.85" Margin="0,0,0,14" />
+
+        <CheckBox x:Name="WinKey" Content="Open with the Win key (and Ctrl+Esc)" IsChecked="True" Margin="0,0,0,10" />
+        <CheckBox x:Name="StartButton" Content="Open with the taskbar Start button" IsChecked="True" Margin="0,0,0,10" />
+        <CheckBox x:Name="SignIn" Content="Start PlainStart when I sign in" IsChecked="True" Margin="0,0,0,16" />
+
+        <TextBlock TextWrapping="Wrap" Opacity="0.75" LineHeight="20"
+                   Text="To do this, PlainStart watches for the Win key and for clicks on the Start button while it runs, and finds that button on the taskbar. It never records what you type and never connects to the internet." />
+        <TextBlock TextWrapping="Wrap" Opacity="0.75" LineHeight="20" Margin="0,10,0,0"
+                   Text="Windows' own Start menu stays installed. You can turn any of this off later in PlainStart settings, and Windows' menu comes back when you exit or uninstall PlainStart." />
+
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,22,0,0">
+            <Button x:Name="TurnOn" Content="Turn on" IsDefault="True" Padding="20,6" Margin="0,0,8,0" />
+            <Button x:Name="NotNow" Content="Not now" Padding="16,6" />
+        </StackPanel>
+    </StackPanel>
+</Window>
