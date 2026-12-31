@@ -16,12 +16,15 @@ public sealed class AppServices : IDisposable
 
     HookThread? _hooks;
     StartButtonLocator? _locator;
+    bool _locatorStarted;
     WinEventThread? _winEvents;
 
     public AppServices()
     {
         Settings = JsonStore.LoadOrDefault(AppPaths.SettingsFile, AppSettings.CreateDefault);
         Settings.Normalize();
+        if (StorePackage.IsActive)
+            Settings.HoldUntilWelcomeAnswered();
         Sta = new StaWorker();
         Icons = new IconLoader(Sta);
         Model = new MenuModel();
@@ -59,7 +62,7 @@ public sealed class AppServices : IDisposable
         _hooks.Start();
         var locator = new StartButtonLocator(Clicks);
         _locator = locator;
-        locator.Start();
+        StartLocatorIfWanted();
         var taskbarWatcher = new TaskbarChangeWatcher(() => locator.IsCentered, locator.OnTaskbarButtonsChanged);
         _winEvents = new WinEventThread(
             install: () => { foreground.Install(); taskbarWatcher.Install(); },
@@ -71,7 +74,17 @@ public sealed class AppServices : IDisposable
     public void ApplyInputSettings()
     {
         ApplyInputFlags();
+        StartLocatorIfWanted();
         RestartHooks();
+    }
+
+    /// <summary>The Store version doesn't look at the taskbar at all until the user wants the Start button.</summary>
+    void StartLocatorIfWanted()
+    {
+        if (_locator is null || _locatorStarted || (StorePackage.IsActive && !Clicks.Enabled))
+            return;
+        _locatorStarted = true;
+        _locator.Start();
     }
 
     public void RestartHooks()

@@ -47,6 +47,26 @@ internal static class SingleInstance
         }
     }
 
+    /// <summary>The program file of the running PlainStart, or null if it can't be told.</summary>
+    public static string? RunningExe()
+    {
+        var hwnd = Native.FindWindowW(null, MenuWindowTitle);
+        if (hwnd == IntPtr.Zero || GetWindowThreadProcessId(hwnd, out var pid) == 0)
+            return null;
+        try
+        {
+            using var process = System.Diagnostics.Process.GetProcessById((int)pid);
+            return process.MainModule?.FileName;
+        }
+        catch (Exception ex) when (ex is ArgumentException or InvalidOperationException or System.ComponentModel.Win32Exception)
+        {
+            return null;
+        }
+    }
+
+    [System.Runtime.InteropServices.DllImport("user32.dll")]
+    static extern uint GetWindowThreadProcessId(IntPtr hWnd, out uint processId);
+
     /// <summary>Signals the running instance; returns false if none was found.</summary>
     public static bool Signal(string command)
     {

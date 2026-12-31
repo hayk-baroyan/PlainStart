@@ -31,6 +31,22 @@ This builds the one-file setup into `dist\PlainStart-Setup.exe`:
 powershell -NoProfile -ExecutionPolicy Bypass -File scripts\build-setup.ps1
 ```
 
+## Make the Store package
+
+This builds `dist\PlainStart-Store.msix`, the unsigned package that goes to the Microsoft Store. It
+also needs the Windows SDK. See [Publish to the Microsoft Store](store.md).
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts\build-store.ps1
+```
+
+It is the same program. When it runs from the package (`Shell/StorePackage.cs`), it:
+
+- asks before it uses the Win key or the Start button, and installs no hook until then;
+- starts at sign-in through Windows' startup task, not the `Run` key;
+- keeps its data in the package's own folder, so it never touches a PlainStart from GitHub;
+- has no "Pin to PlainStart" in File Explorer, and ignores `--install` and `--uninstall`.
+
 ## Install a build from source
 
 This installs into `%LOCALAPPDATA%\Programs\PlainStart` and starts it at sign-in (add
@@ -72,6 +88,7 @@ src/PlainStart/           the Windows app: hooks, shell catalog, icons, menu win
 src/PlainStart/Help/      the in-app guide's pictures (generated)
 tests/PlainStart.Tests/   xUnit tests for PlainStart.Core
 tools/PlainStart.HelpPictures/  draws the guide's and these pages' pictures from the real controls
-scripts/                  build-setup, install, uninstall, make-help-pictures
+packaging/                the Store package's manifest
+scripts/                  build-setup, build-store, install, uninstall, make-help-pictures
 docs/                     these pages; docs/images holds their pictures (generated), docs/icon the icon's 1024 px master
 ```

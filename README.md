@@ -59,6 +59,10 @@ press **OK**.
 PlainStart isn't code-signed, so Windows may warn you. The
 [Install page](docs/install.md#if-windows-warns-you) shows what to click.
 
+## Privacy
+
+PlainStart never connects to the network and collects nothing: [Privacy](docs/privacy.md).
+
 ## License
 
 [MIT](LICENSE).

@@ -29,6 +29,8 @@ public sealed class AppSettings
     public bool ShowPinInExplorer { get; set; } = true;
     /// <summary>The "How to use PlainStart" page has been opened (or its pointer dismissed): no more pointer on the ?.</summary>
     public bool HelpSeen { get; set; }
+    /// <summary>Store version: the first-run question was answered.</summary>
+    public bool WelcomeAnswered { get; set; }
     /// <summary>The page of groups shown when the menu opens: the one used last (0 = first).</summary>
     public int CurrentPage { get; set; }
     /// <summary>Lock menu: no dragging, renaming, adding, pinning or unpinning inside the menu.</summary>
@@ -41,6 +43,15 @@ public sealed class AppSettings
     public List<RailItem> Rail { get; set; } = DefaultRail();
 
     public static AppSettings CreateDefault() => new();
+
+    /// <summary>Store version: until the first-run question is answered, the Win key and Start button stay with Windows.</summary>
+    public void HoldUntilWelcomeAnswered()
+    {
+        if (WelcomeAnswered)
+            return;
+        OpenWithWinKey = false;
+        OpenWithStartButton = false;
+    }
 
     /// <summary>Repairs values a hand-edited settings.json may have broken.</summary>
     public void Normalize()
