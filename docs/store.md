@@ -19,12 +19,16 @@
 ## Properties
 
 - **Category:** Utilities & tools
-- **Privacy policy URL:** `https://github.com/hayk-baroyan/PlainStart/blob/main/docs/privacy.md`
+- **Does it access, collect or transmit personal information?** **Yes.** It accesses some on the PC
+  (installed apps, what is opened from it, pinned files and websites, the account picture), although
+  it transmits none. Store policy 10.5.1 asks every desktop app for a privacy policy anyway.
+- **Privacy policy URL:** `https://haykbaroyan.com/projects/plainstart/privacy`. It must be live
+  before you submit, and say the same as [privacy.md](privacy.md).
 - **Website:** `https://github.com/hayk-baroyan/PlainStart`
 - **Support contact:** `https://github.com/hayk-baroyan/PlainStart/issues`
 - **Price:** Free
 - **Age rating questionnaire:** a utility with no user content, purchases, ads, communication or
-  data sharing.
+  data sharing. Nothing leaves the PC, so answer No to sharing information or location.
 
 ## Description
 
@@ -40,7 +44,8 @@
 > • Opens next to the taskbar, on every monitor.
 > • Win shortcuts such as Win+E and Win+R keep working.
 > • Lock the menu against accidental changes, or put your own picture behind it.
-> • Works offline: it never connects to the network and collects nothing.
+> • Works offline: no account, no ads, no analytics. What it remembers, such as your pins and the
+> apps you open, stays on your PC.
 >
 > Good to know: to open with the Win key and the Start button, PlainStart has to keep running, and
 > while it does it watches for that key and for clicks on that button. It never records what you
@@ -59,6 +64,11 @@ tiles in named groups. Free, offline and open source.
 
 > PlainStart is a WPF desktop app that lists and opens the user's installed desktop and Store apps.
 > That needs the Windows shell APIs, which are only available to full-trust desktop apps.
+
+It is the only capability the package declares. It declares no internet, location, camera,
+microphone, contacts or library capability, because PlainStart uses none of them. When a change to
+PlainStart adds a capability, or accesses or stores something new, update [privacy.md](privacy.md),
+the page on haykbaroyan.com and the answers above together.
 
 ## Notes for certification
 
@@ -84,6 +94,9 @@ tiles in named groups. Free, offline and open source.
 > UNDO: Exiting PlainStart (right-click the tray icon > Exit PlainStart) or uninstalling it returns
 > the Win key and the Start button to Windows immediately. Windows removes the app's data on
 > uninstall.
+>
+> PRIVACY: PlainStart sends nothing off the PC. It stores the user's layout, settings, app usage and a
+> log in the package's LocalState folder, as the privacy policy describes.
 >
 > TO TEST: Open PlainStart, press "Turn on", then press the Win key or click Start. No account or
 > network is needed.

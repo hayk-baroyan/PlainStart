@@ -28,7 +28,7 @@ with the **Win** key or the taskbar's **Start** button, right next to the taskba
 - **Plain and fast:** one normal program that runs as you. No driver, no service, nothing loaded
   into Explorer.
 - **No admin rights:** it installs for your user account and uninstalls cleanly.
-- **Offline:** it never connects to the network. Your layout stays on your PC.
+- **Offline:** it has no online service and sends nothing. What it remembers stays on your PC.
 - **Free:** open source under the MIT license.
 
 | Type to find | Pin and arrange | Make it yours |
@@ -61,7 +61,8 @@ PlainStart isn't code-signed, so Windows may warn you. The
 
 ## Privacy
 
-PlainStart never connects to the network and collects nothing: [Privacy](docs/privacy.md).
+PlainStart sends nothing to its developer or anyone else. What it uses and stores on your PC is in the
+[privacy policy](docs/privacy.md).
 
 ## License
 
