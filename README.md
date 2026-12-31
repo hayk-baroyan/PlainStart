@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/hayk0505/PlainStart/releases/latest"><b>⬇ Download</b></a>
+  <a href="https://github.com/hayk-baroyan/PlainStart/releases/latest"><b>⬇ Download</b></a>
   &nbsp;·&nbsp;
   <a href="docs/install.md"><b>Install</b></a>
   &nbsp;·&nbsp;
@@ -52,7 +52,7 @@ with the **Win** key or the taskbar's **Start** button, right next to the taskba
 
 ## Download
 
-**[Download PlainStart-Setup.exe](https://github.com/hayk0505/PlainStart/releases/latest)** from
+**[Download PlainStart-Setup.exe](https://github.com/hayk-baroyan/PlainStart/releases/latest)** from
 the latest release (Windows 11 x64, about 80 MB, nothing else to install). Double-click it and
 press **OK**.
 

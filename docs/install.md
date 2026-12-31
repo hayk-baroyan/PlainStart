@@ -5,7 +5,7 @@
 ## 1. Download
 
 Download **PlainStart-Setup.exe** from the
-**[latest release](https://github.com/hayk0505/PlainStart/releases/latest)**, under **Assets**.
+**[latest release](https://github.com/hayk-baroyan/PlainStart/releases/latest)**, under **Assets**.
 It is one self-contained file of about 80 MB with .NET included, so there is nothing else to
 install. PlainStart needs Windows 11 (x64).
 
