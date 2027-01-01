@@ -24,6 +24,19 @@ for the guide with pictures. The same guide is on the [How to use](guide.md) pag
 
 ![The PlainStart menu](images/hero.png)
 
+## Move to the Microsoft Store version
+
+Uninstalling PlainStart deletes your pins, so bring them along first. This needs version 1.1.0 or
+later from the Store:
+
+1. Install [PlainStart from the Microsoft Store](https://apps.microsoft.com/detail/9MVGRHZLH4LT).
+2. Right-click the tray icon of the PlainStart you have → **Exit PlainStart**, then open the Store
+   version.
+3. In its first question, keep **Bring my pins and settings from the PlainStart I already have**
+   ticked. If you have answered it already, use **PlainStart settings → Import pins…** instead.
+4. Check your pins, then uninstall the old one in **Settings → Apps → Installed apps**. That also
+   closes the Store version, so open it again.
+
 ## If Windows warns you
 
 PlainStart isn't code-signed, so Windows may step in when you run the setup:

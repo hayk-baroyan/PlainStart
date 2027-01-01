@@ -12,13 +12,15 @@ public partial class SettingsWindow : Window
     readonly AppServices _services;
     readonly Action _rerender;
     readonly Action _applyBackground;
+    readonly Action _reloadMenu;
     bool _loading = true;
 
-    public SettingsWindow(AppServices services, Action rerender, Action applyBackground)
+    public SettingsWindow(AppServices services, Action rerender, Action applyBackground, Action reloadMenu)
     {
         _services = services;
         _rerender = rerender;
         _applyBackground = applyBackground;
+        _reloadMenu = reloadMenu;
         InitializeComponent();
 
         var settings = services.Settings;
@@ -36,13 +38,9 @@ public partial class SettingsWindow : Window
         WinKey.IsChecked = settings.OpenWithWinKey;
         StartButton.IsChecked = settings.OpenWithStartButton;
         PinInExplorer.IsChecked = settings.ShowPinInExplorer;
-        TilesPerRow.Value = settings.TilesPerRow;
-        PositionLeft.IsChecked = settings.Position == MenuPosition.Left;
-        PositionCenter.IsChecked = settings.Position == MenuPosition.Center;
-        PositionRight.IsChecked = settings.Position == MenuPosition.Right;
-        TilesValue.Text = settings.TilesPerRow.ToString();
-        RemoveBackground.IsEnabled = settings.BackgroundImage is not null;
-        _loading = false;
+        ShowMenuOptions();
+        if (AppServices.CanImportPins)
+            ImportPanel.Visibility = Visibility.Visible;
 
         StartWithWindows.Click += (_, _) =>
         {
@@ -81,7 +79,40 @@ public partial class SettingsWindow : Window
         };
         ChooseBackground.Click += (_, _) => ChooseBackgroundImage();
         RemoveBackground.Click += (_, _) => SetBackground(null);
+        ImportPins.Click += (_, _) => ImportFromGitHubVersion();
         Exit.Click += (_, _) => App.Quit();
+    }
+
+    /// <summary>Shows the options an import can change.</summary>
+    void ShowMenuOptions()
+    {
+        var settings = _services.Settings;
+        _loading = true;
+        TilesPerRow.Value = settings.TilesPerRow;
+        PositionLeft.IsChecked = settings.Position == MenuPosition.Left;
+        PositionCenter.IsChecked = settings.Position == MenuPosition.Center;
+        PositionRight.IsChecked = settings.Position == MenuPosition.Right;
+        TilesValue.Text = settings.TilesPerRow.ToString();
+        RemoveBackground.IsEnabled = settings.BackgroundImage is not null;
+        _loading = false;
+    }
+
+    void ImportFromGitHubVersion()
+    {
+        if (MessageBox.Show(this, "Import the pins, groups, background picture and settings of the PlainStart you installed from GitHub?\n\n" +
+                "They replace the pins and groups you have here now.",
+                "PlainStart", MessageBoxButton.OKCancel, MessageBoxImage.Question, MessageBoxResult.Cancel) != MessageBoxResult.OK)
+            return;
+        if (_services.ImportPins() is { } problem)
+        {
+            MessageBox.Show(this, $"Couldn't import your pins: {problem}", "PlainStart", MessageBoxButton.OK, MessageBoxImage.Warning);
+            return;
+        }
+        ShowMenuOptions();
+        _reloadMenu();
+        MessageBox.Show(this, "Your pins are here now.\n\nOnce you have checked them, you can uninstall the other PlainStart. " +
+                "That also closes this one, so open it again afterwards.",
+            "PlainStart", MessageBoxButton.OK, MessageBoxImage.Information);
     }
 
     /// <summary>Shows Windows' startup switch, and where to change it when only Windows may.</summary>

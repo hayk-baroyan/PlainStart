@@ -14,10 +14,12 @@
 
         <CheckBox x:Name="WinKey" Content="Open with the Win key (and Ctrl+Esc)" IsChecked="True" Margin="0,0,0,10" />
         <CheckBox x:Name="StartButton" Content="Open with the taskbar Start button" IsChecked="True" Margin="0,0,0,10" />
-        <CheckBox x:Name="SignIn" Content="Start PlainStart when I sign in" IsChecked="True" Margin="0,0,0,16" />
+        <CheckBox x:Name="SignIn" Content="Start PlainStart when I sign in" IsChecked="True" Margin="0,0,0,10" />
+        <CheckBox x:Name="Import" Content="Bring my pins and settings from the PlainStart I already have"
+                  Visibility="Collapsed" Margin="0,0,0,10" />
 
-        <TextBlock TextWrapping="Wrap" Opacity="0.75" LineHeight="20"
-                   Text="To do this, PlainStart watches for the Win key and for clicks on the Start button while it runs, and finds that button on the taskbar. It never records what you type and never connects to the internet." />
+        <TextBlock TextWrapping="Wrap" Opacity="0.75" LineHeight="20" Margin="0,6,0,0"
+                   Text="To open with the Win key or the Start button, PlainStart watches for that key and for clicks on that button while it runs, and finds the button on the taskbar. It never records what you type and never connects to the internet." />
         <TextBlock TextWrapping="Wrap" Opacity="0.75" LineHeight="20" Margin="0,10,0,0"
                    Text="Windows' own Start menu stays installed. You can turn any of this off later in PlainStart settings, and Windows' menu comes back when you exit or uninstall PlainStart." />
 

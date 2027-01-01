@@ -44,7 +44,9 @@ It is the same program. When it runs from the package (`Shell/StorePackage.cs`),
 
 - asks before it uses the Win key or the Start button, and installs no hook until then;
 - starts at sign-in through Windows' startup task, not the `Run` key;
-- keeps its data in the package's own folder, so it never touches a PlainStart from GitHub;
+- keeps its data in the package's own folder, so it never changes a PlainStart from GitHub;
+- offers to import that version's pins and settings, which it only reads
+  (`PlainStart.Core/Storage/PinImport.cs`);
 - has no "Pin to PlainStart" in File Explorer, and ignores `--install` and `--uninstall`.
 
 ## Install a build from source

@@ -48,11 +48,7 @@ public partial class MenuWindow : Window
     {
         _services = services;
         InitializeComponent();
-        Rail.Initialize(services.Settings.Rail, HideMenu, () => OpenSettings(), () =>
-        {
-            MarkHelpSeen();
-            OpenHelp();
-        });
+        BuildRail();
         SourceInitialized += OnSourceInitialized;
         // Losing focus closes the menu, except to a dialog it opened (Pin file…, Pin website…).
         Deactivated += (_, _) =>
@@ -80,6 +76,20 @@ public partial class MenuWindow : Window
                 app.Shutdown();
             }
         };
+    }
+
+    void BuildRail() => Rail.Initialize(_services.Settings.Rail, HideMenu, () => OpenSettings(), () =>
+    {
+        MarkHelpSeen();
+        OpenHelp();
+    });
+
+    /// <summary>Applies settings and pins that were replaced as a whole (an import).</summary>
+    public void ReloadAll()
+    {
+        BuildRail();
+        RenderContent();
+        ApplyBackground();
     }
 
     bool _holdOpen;

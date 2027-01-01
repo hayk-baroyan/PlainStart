@@ -35,6 +35,11 @@
             <Button x:Name="RemoveBackground" Content="Remove" Padding="12,6" />
         </StackPanel>
 
+        <StackPanel x:Name="ImportPanel" Visibility="Collapsed" Margin="0,0,0,20">
+            <TextBlock Text="Pins from the PlainStart you installed from GitHub" Margin="0,0,0,6" />
+            <Button x:Name="ImportPins" Content="Import pins…" HorizontalAlignment="Left" Padding="12,6" />
+        </StackPanel>
+
         <Button x:Name="Exit" Content="Exit PlainStart" HorizontalAlignment="Left" Padding="12,6" />
     </StackPanel>
 </Window>

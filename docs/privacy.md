@@ -2,7 +2,7 @@
 
 [PlainStart](../README.md) · [Install](install.md) · [How to use](guide.md) · **Privacy**
 
-Last updated: December 31, 2026
+Last updated: January 1, 2027
 
 **PlainStart does not send any information to its developer or to anyone else.** To work as a Start
 menu, it accesses the information listed below on your PC and stores some of it there, in your own
@@ -25,6 +25,7 @@ PlainStart has no accounts, ads, analytics or crash reporting, and no online ser
 | **A background picture,** if you choose one | To show it behind the menu. | A full copy of the picture file, until you choose another or remove it. |
 | **Which app is in front** | To leave the Win key to Remote Desktop, a virtual machine or a similar app while you use it. | Only when that happens: the app's file name, in the log. |
 | **Windows' environment variables,** when they change | To pass the current ones to the apps you open. | Nothing. |
+| **Pins and settings of a PlainStart you installed from GitHub.** The Microsoft Store version looks for them, and reads them only when you choose to import them. | To bring your pins, groups, pinned websites, background picture and settings along. | A copy of them, and how many pins were imported, in the log. The other PlainStart's files are not changed. |
 | **Your PlainStart settings** | To keep your choices. | The settings. |
 
 The **log** is a text file that helps find problems. It records when PlainStart starts and stops,
