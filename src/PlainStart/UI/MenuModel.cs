@@ -82,6 +82,13 @@ public sealed class MenuModel
         Changed?.Invoke();
     }
 
+    public void ReplaceLayout(LayoutDocument layout)
+    {
+        Layout = layout;
+        SaveLayout();
+        Changed?.Invoke();
+    }
+
     public AppEntry? Resolve(string key)
     {
         var entry = Index.Resolve(key);

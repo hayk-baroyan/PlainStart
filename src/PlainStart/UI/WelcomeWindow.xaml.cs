@@ -3,7 +3,7 @@ using System.Windows;
 namespace PlainStart.UI;
 
 /// <summary>What the user allowed PlainStart to change.</summary>
-public sealed record WelcomeChoice(bool WinKey, bool StartButton, bool StartAtSignIn);
+public sealed record WelcomeChoice(bool WinKey, bool StartButton, bool StartAtSignIn, bool ImportPins);
 
 /// <summary>
 /// The Store version's first question, asked before PlainStart installs any hook or looks for the
@@ -11,11 +11,17 @@ public sealed record WelcomeChoice(bool WinKey, bool StartButton, bool StartAtSi
 /// </summary>
 public partial class WelcomeWindow : Window
 {
-    public WelcomeWindow()
+    /// <param name="canImport">A PlainStart from GitHub left pins on this PC.</param>
+    public WelcomeWindow(bool canImport)
     {
         InitializeComponent();
-        TurnOn.Click += (_, _) => Finish(new(WinKey.IsChecked == true, StartButton.IsChecked == true, SignIn.IsChecked == true));
-        NotNow.Click += (_, _) => Finish(new(false, false, false));
+        if (canImport)
+        {
+            Import.Visibility = Visibility.Visible;
+            Import.IsChecked = true;
+        }
+        TurnOn.Click += (_, _) => Finish(new(WinKey.IsChecked == true, StartButton.IsChecked == true, SignIn.IsChecked == true, Import.IsChecked == true));
+        NotNow.Click += (_, _) => Finish(new(false, false, false, false));
     }
 
     /// <summary>

@@ -58,6 +58,10 @@ tiles in named groups. Free, offline and open source.
 
 **Search terms:** start menu, app launcher, pinned tiles, app list, taskbar, launcher, start
 
+**What's new in this version (1.1.0):** Moving from the version on GitHub? PlainStart can now import
+your pins, groups, pinned websites, background picture and settings. It asks on first run, or use
+PlainStart settings > Import pins.
+
 **Screenshots:** the pictures in [`docs/store`](store).
 
 ## Why it needs runFullTrust
@@ -97,6 +101,10 @@ the page on haykbaroyan.com and the answers above together.
 >
 > PRIVACY: PlainStart sends nothing off the PC. It stores the user's layout, settings, app usage and a
 > log in the package's LocalState folder, as the privacy policy describes.
+>
+> IMPORT: If the user also installed PlainStart from GitHub, this version offers to copy that one's
+> pins and settings from %LOCALAPPDATA%\PlainStart. It only reads that folder, and only copies when
+> the user chooses to. Without that version installed, the option is not shown.
 >
 > TO TEST: Open PlainStart, press "Turn on", then press the Win key or click Start. No account or
 > network is needed.

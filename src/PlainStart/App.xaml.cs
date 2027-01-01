@@ -99,7 +99,8 @@ public partial class App : Application
             {
                 Log.Write($"Another PlainStart is running: {other}");
                 if (!background)
-                    MessageBox.Show($"Another PlainStart is already running:\n\n{other}\n\nExit it (right-click its tray icon) or uninstall it, then open PlainStart again.",
+                    MessageBox.Show($"Another PlainStart is already running:\n\n{other}\n\nExit it (right-click its tray icon), then open PlainStart again.\n\n" +
+                        "Don't uninstall it yet if you want to keep its pins: this PlainStart can import them first.",
                         "PlainStart", MessageBoxButton.OK, MessageBoxImage.Information);
                 Shutdown();
                 return;
@@ -171,7 +172,7 @@ public partial class App : Application
             return;
         var services = _services;
         var menu = _menu;
-        var welcome = new WelcomeWindow();
+        var welcome = new WelcomeWindow(AppServices.CanImportPins);
         welcome.Answered += async choice =>
         {
             services.Settings.OpenWithWinKey = choice.WinKey;
@@ -179,6 +180,14 @@ public partial class App : Application
             services.Settings.WelcomeAnswered = true;
             services.SaveSettings();
             services.ApplyInputSettings();
+            if (choice.ImportPins)
+            {
+                if (services.ImportPins() is { } problem)
+                    MessageBox.Show(welcome, $"Couldn't import your pins: {problem}\n\nYou can try again in PlainStart settings.",
+                        "PlainStart", MessageBoxButton.OK, MessageBoxImage.Warning);
+                else
+                    menu.ReloadAll();
+            }
             menu.ShowMenu(new ToggleRequest(ToggleSource.Command, null));
             try { await Shell.StorePackage.SetStartAtSignIn(choice.StartAtSignIn); }
             catch (Exception ex) { Log.Write(ex, "Start at sign-in"); }
@@ -234,7 +243,7 @@ public partial class App : Application
             return;
         }
         var menu = _menu;
-        _settingsWindow = new SettingsWindow(_services, menu.RenderContent, menu.ApplyBackground);
+        _settingsWindow = new SettingsWindow(_services, menu.RenderContent, menu.ApplyBackground, menu.ReloadAll);
         _settingsWindow.Closed += (_, _) => _settingsWindow = null;
         _settingsWindow.Show();
         _settingsWindow.Activate();

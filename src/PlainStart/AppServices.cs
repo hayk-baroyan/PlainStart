@@ -51,6 +51,30 @@ public sealed class AppServices : IDisposable
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { Log.Write(ex, "Saving settings"); }
     }
 
+    /// <summary>Store version: a PlainStart from GitHub left pins on this PC that can be imported.</summary>
+    public static bool CanImportPins => StorePackage.IsActive && PinImport.IsAvailable(AppPaths.GitHubDataDir);
+
+    /// <summary>
+    /// Replaces the pins with those of the GitHub version and takes over its settings. Returns null, or
+    /// what went wrong (the pins here are unchanged then). The caller redraws the menu.
+    /// </summary>
+    public string? ImportPins()
+    {
+        try
+        {
+            var imported = PinImport.Run(AppPaths.GitHubDataDir, AppPaths.DataDir, Settings);
+            SaveSettings();
+            Model.ReplaceLayout(imported);
+            Log.Write($"Imported {imported.Groups.Sum(g => g.Tiles.Count)} pins in {imported.Groups.Count} groups from {AppPaths.GitHubDataDir}");
+            return null;
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or System.Text.Json.JsonException)
+        {
+            Log.Write(ex, "Importing pins");
+            return ex.Message;
+        }
+    }
+
     /// <summary>Starts the Win-key/Start-button hooks; <paramref name="onToggle"/> is called on the hook thread.</summary>
     internal void StartInput(Action<ToggleRequest> onToggle)
     {

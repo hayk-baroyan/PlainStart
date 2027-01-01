@@ -245,7 +245,7 @@ sealed partial class Shots(string outDir, string showcaseDir)
     /// <summary>PlainStart settings; ① where the menu opens, ② tiles per row, ③ background image.</summary>
     void Settings()
     {
-        var window = new SettingsWindow(_services, () => { }, () => { })
+        var window = new SettingsWindow(_services, () => { }, () => { }, () => { })
         {
             Left = -32000, Top = 0, ShowActivated = false, ShowInTaskbar = false, Background = WindowBackdrop,
         };
