@@ -9,6 +9,8 @@
 </p>
 
 <p align="center">
+  <a href="https://apps.microsoft.com/detail/9MVGRHZLH4LT"><b>Microsoft Store</b></a>
+  &nbsp;·&nbsp;
   <a href="https://github.com/hayk-baroyan/PlainStart/releases/latest"><b>⬇ Download</b></a>
   &nbsp;·&nbsp;
   <a href="docs/install.md"><b>Install</b></a>
@@ -46,17 +48,21 @@ with the **Win** key or the taskbar's **Start** button, right next to the taskba
 - **App list:** Suggested, Recently installed and every app from A to Z, with Start-menu folders.
 - **Pinned groups and pages:** drag apps in, reorder tiles, small or wide tiles, rename groups, and
   move things between pages.
-- **Pin to PlainStart** from File Explorer's classic menu (folders, drives and files).
+- **Pin to PlainStart** from File Explorer's classic menu (folders, drives and files), in the setup
+  version only.
 - **Lock menu** against accidental changes, **Refresh icons**, and a tray icon.
 - **A guide inside:** the **?** on the rail opens a one-page guide with pictures.
 
 ## Download
 
-**[Download PlainStart-Setup.exe](https://github.com/hayk-baroyan/PlainStart/releases/latest)** from
+**[Get it from the Microsoft Store](https://apps.microsoft.com/detail/9MVGRHZLH4LT)** (free, Windows
+11 x64). Microsoft signs this version, and the Store keeps it up to date.
+
+Or **[download PlainStart-Setup.exe](https://github.com/hayk-baroyan/PlainStart/releases/latest)** from
 the latest release (Windows 11 x64, about 80 MB, nothing else to install). Double-click it and
 press **OK**.
 
-PlainStart isn't code-signed, so Windows may warn you. The
+The setup file isn't code-signed, so Windows may warn you. The
 [Install page](docs/install.md#if-windows-warns-you) shows what to click.
 
 ## Privacy
